@@ -16,7 +16,9 @@ Ferramenta em Python para **gerar carga na CPU com controle individual por núcl
 cpu_stress/
 ├── cpu_stress.py     # Motor: processos que geram a carga (multiprocessing)
 ├── interface.py      # Interface gráfica (tkinter) — arquivo principal
-└── requirements.txt  # Dependências (psutil)
+├── requirements.txt  # Dependências (psutil)
+└── dist/
+    └── CPU Stress Tester.exe   # Executável pronto (Windows)
 ```
 
 ## Requisitos
@@ -28,7 +30,16 @@ cpu_stress/
 
 ## Como executar
 
-### Opção 1 — Pelo código-fonte (funciona em Windows, Linux e macOS)
+### Opção 1 — Executável (Windows, sem instalar nada)
+
+1. Abra a pasta [`dist/`](dist/) deste repositório.
+2. Clique em `CPU Stress Tester.exe` e depois em **Download** (ou baixe o repositório inteiro em **Code → Download ZIP**).
+3. Dê dois cliques no arquivo baixado para abrir.
+
+> **Aviso:** o Windows Defender / SmartScreen pode alertar por ser um programa sem assinatura digital. Clique em **Mais informações → Executar assim mesmo**. O código-fonte está neste repositório para conferência.
+> A primeira abertura pode levar alguns segundos.
+
+### Opção 2 — Pelo código-fonte (funciona em Windows, Linux e macOS)
 
 ```bash
 # 1. Clone o repositório (ou baixe o ZIP e extraia)
@@ -44,7 +55,7 @@ python interface.py
 
 > No Linux/macOS, se `python` não funcionar, use `python3` e `pip3`.
 
-### Opção 2 — Alternativa se der problema
+### Opção 3 — Alternativa se der problema
 
 **Ambiente virtual (evita conflito de pacotes / erro de permissão no pip):**
 
@@ -71,6 +82,7 @@ python interface.py
 | `ModuleNotFoundError: No module named 'tkinter'` (Linux) | `sudo apt install python3-tk` (Debian/Ubuntu) · `sudo dnf install python3-tkinter` (Fedora) |
 | `ModuleNotFoundError: No module named 'tkinter'` (macOS com Homebrew) | `brew install python-tk` |
 | Erro de permissão no `pip install` | Use `pip install --user -r requirements.txt` ou o ambiente virtual acima |
+| O `.exe` é bloqueado pelo antivírus ou não abre | Use a Opção 2 ou 3 (rodar pelo código-fonte) |
 | Computador fica lento durante o teste | É esperado — use **Parar teste** ou feche a janela para encerrar |
 
 ---
